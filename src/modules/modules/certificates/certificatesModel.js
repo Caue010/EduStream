@@ -1,7 +1,7 @@
 import { DataTypes } from 'sequelize';
 import sequelize from '../../config/database.js';
 
-const Certificate = sequelize.define(Certificate, {
+const Certificate = sequelize.define('Certificate', {
     certificateid: {
         type: DataTypes.INTEGER,
         primaryKey: true,

@@ -1,4 +1,6 @@
 import { Op } from 'sequelize';
+import bcrypt from 'bcrypt';
+
 
 export const register = async (data, UserModel) => {
     const { username, email, password, confirmPassword, fullName = null } = data;
@@ -13,7 +15,7 @@ export const register = async (data, UserModel) => {
 
     const existingUser = await UserModel.findOne({
         where: (
-            [Op.or] [{ username }, { email }]
+            [Op.or] [{ username }, { email }] 
         )
     });
 
@@ -32,4 +34,39 @@ export const register = async (data, UserModel) => {
     });
 
     return { message: 'Usuário cadastrado com sucesso' };
+};
+
+export const PegarUserId = async (userId, UserModel) => {
+    if (!userId) throw new Error('ID do usuário é obrigatório.');
+
+    const user = await UserModel.findByPk(userId);
+    if (!user) throw new Error('Usuário não encontrado.');
+
+    return user;
+};
+
+export const listaUsuarios = async (UserModel) => {
+    return UserModel.findAll();
+};
+
+export const atualizarUsuario = async (userId, data, UserModel) => {
+    if (!userId) throw new Error('ID do usuário é obrigatório.');
+
+    const user = await UserModel.findByPk(userId);
+    if (!user) throw new Error('Usuário não encontrado.');
+
+    const { fullName, bio, profilePicture } = data;
+    await UserModel.update({ fullName, bio, profilePicture }, { where: { id } });
+
+    return { message: 'Usuário atualizado com sucesso' };
+};
+
+export const deletarUser = async (userId, UserModel) => {
+    if (!userId) throw new Error('ID do usuário é obrigatório.');
+
+    const user = await UserModel.findByPk(userId);
+    if (!user) throw new Error('Usuário não encontrado.');
+
+    await UserModel.destroy({ where: { id: userId } });
+    return { message: 'Usuário deletado com sucesso' };
 };

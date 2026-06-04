@@ -1,10 +1,10 @@
 import { DataTypes } from 'sequelize';
 import sequelize from '../../config/database.js';
 
-const Professor = sequelize.define(Professor, {
+const Professor = sequelize.define('Professor', {
     professorid: {
         type: DataTypes.INTEGER,
-        primarykey: true,
+        primaryKey: true,
         autoIncrement: true
         },
     professorname: {

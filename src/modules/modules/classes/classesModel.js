@@ -1,7 +1,7 @@
 import { DataTypes } from 'sequelize';
 import sequelize from '../../config/database.js';
 
-const Classe = sequelize.define(Class, {
+const Classe = sequelize.define('Class', {
     classid: {
         type: DataTypes.INTEGER,
         primaryKey: true,

@@ -4,7 +4,7 @@ import sequelize from '../../config/database.js';
 const User = sequelize.define('User', {
     id: {
         type: DataTypes.INTEGER,
-        primarykey: true,
+        primaryKey: true,
         autoIncrement: true
     },
     username: {
@@ -14,7 +14,7 @@ const User = sequelize.define('User', {
     },
     email: {
         type: DataTypes.STRING,
-        allowNULL: false,
+        allowNull: false,
         unique: true,
         validate: { isEmail: true }
     },
